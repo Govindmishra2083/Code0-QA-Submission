@@ -1,0 +1,86 @@
+A   LOCAL CHECKOUT   cd7d4397c398a3f3ecadeaf9ef6ac1377bd414c4
+express 5.1.0 router ^2.2.0
+Core files: lib/application.js, lib/express.js, lib/request.js, lib/response.js, lib/utils.js, lib/view.js
+Test folder: tree
+index.js:11  module.exports = require('./lib/express');
+lib/express.js:24  * Expose `createApplication()`.
+lib/express.js:27  exports = module.exports = createApplication;
+lib/express.js:36  function createApplication() {
+lib/express.js:38  app.handle(req, res, next);
+lib/express.js:54  app.init();
+lib/application.js:74  router = new Router({
+lib/application.js:152  app.handle = function handle(req, res, callback) {
+lib/application.js:177  this.router.handle(req, res, done);
+lib/application.js:190  app.use = function use(fn) {
+lib/application.js:598  app.listen = function listen() {
+lib/response.js:237  res.json = function json(obj) {
+lib/response.js:250  return this.send(body);
+lib/response.js:308  return this.send(body);
+lib/response.js:332  return this.send(body);
+
+B   GIT TREE   twelve commits from the v5.1.0 tip
+serve-static  1 matches 4c4f3ea1059319d217dbb8177dfec902d2917424 fix(deps): serve-static@^2.2.0 (#6418)
+qa-no-such-msg-614  0 matches
+2	1	History.md
+1	1	package.json
+4c4f3ea1059319d217dbb8177dfec902d2917424^ serve-static ^2.1.0
+4c4f3ea1059319d217dbb8177dfec902d2917424 serve-static ^2.2.0
+
+C   GRAPH   43fca52d28a422c8be48fd489cbd4f2d6152bab6
+index.js:11  module.exports = require('./lib/express');
+examples/route-map/index.js:8  var express = require('../../lib/express');
+examples/route-middleware/index.js:7  var express = require('../../lib/express');
+lib/express.js:18  var proto = require('./application');
+lib/express.js:20  var req = require('./request');
+lib/express.js:21  var res = require('./response');
+lib/application.js:16  var finalhandler = require('finalhandler');
+lib/application.js:17  var debug = require('debug')('express:application');
+lib/application.js:18  var View = require('./view');
+lib/application.js:19  var http = require('node:http');
+lib/application.js:20  var methods = require('./utils').methods;
+lib/application.js:21  var compileETag = require('./utils').compileETag;
+lib/application.js:22  var compileQueryParser = require('./utils').compileQueryParser;
+lib/application.js:23  var compileTrust = require('./utils').compileTrust;
+lib/application.js:24  var resolve = require('node:path').resolve;
+lib/application.js:25  var once = require('once')
+lib/application.js:26  var Router = require('router');
+lib/response.js:27  var normalizeType = require('./utils').normalizeType;
+lib/response.js:28  var normalizeTypes = require('./utils').normalizeTypes;
+lib/response.js:29  var setCharset = require('./utils').setCharset;
+
+D   FUNCTIONS   lib as a negative control
+Indexed lib files: lib/application.js, lib/express.js, lib/request.js, lib/response.js, lib/utils.js, lib/view.js
+lib/request.js:231  var queryparse = this.app.get('query parser fn');
+lib/request.js:301  var trust = this.app.get('trust proxy fn');
+lib/request.js:341  var trust = this.app.get('trust proxy fn');
+lib/request.js:358  var trust = this.app.get('trust proxy fn');
+lib/request.js:388  var offset = this.app.get('subdomain offset');
+lib/request.js:419  var trust = this.app.get('trust proxy fn');
+lib/response.js:162  var etagFn = app.get('etag fn')
+lib/response.js:239  var escape = app.get('json escape')
+lib/response.js:240  var replacer = app.get('json replacer');
+lib/response.js:241  var spaces = app.get('json spaces');
+lib/response.js:267  var escape = app.get('json escape')
+lib/response.js:268  var replacer = app.get('json replacer');
+lib/response.js:269  var spaces = app.get('json spaces');
+lib/response.js:271  var callback = this.req.query[app.get('jsonp callback name')];
+lib/response.js:359  *     app.get('/user/:uid/photos/:file', function(req, res){
+Overload branch in lib/application.js
+471 methods.forEach(function (method) {
+472   app[method] = function (path) {
+473     if (method === 'get' && arguments.length === 1) {
+474       // app.get(setting)
+475       return this.set(path);
+476     }
+477
+478     var route = this.route(path);
+479     route[method].apply(route, slice.call(arguments, 1));
+480     return this;
+
+E   FUNCTIONS   real route registrations as a positive control
+examples/content-negotiation/index.js:3  var express = require('../../');
+examples/content-negotiation/index.js:5  var users = require('./db');
+examples/content-negotiation/index.js:9  app.get('/', function(req, res){
+examples/content-negotiation/index.js:34  var obj = require(path);
+examples/content-negotiation/index.js:40  app.get('/users', format('./users'));
+examples/content-negotiation/users.js:3  var users = require('./db');

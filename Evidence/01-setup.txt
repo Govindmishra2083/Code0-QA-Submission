@@ -1,0 +1,28 @@
+01   Setup and provider checks  /  Selected CLI output
+Profile paths and unrelated extensions omitted.
+
+code.cmd --version
+1.151.0
+b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97
+x64
+git version 2.53.0.windows.1
+
+Isolated installation log (local time)
+2026-12-20 19:57:03.704 [info] Extension signature verification result for frigga.code0: Success. Internal Code: 0. Executed: true. Duration: 323ms.
+2026-12-20 19:57:04.458 [info] Extension installed successfully: frigga.code0
+[main 2026-12-20T14:29:40.472Z] checkInnoSetupMutex: vscode-updating still held after 30818ms, giving up
+Isolated --list-extensions --show-versions   frigga.code0@2.3.5
+Active   --list-extensions --show-versions   frigga.code0@2.3.5
+
+copilot.exe --version  /  resolved path suffix
+Microsoft VS Code\bin\copilot-shim\copilot.exe
+GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+Exit code 127
+
+Express Git references after Code0 indexing
+## HEAD (no branch)
+cd7d4397c398a3f3ecadeaf9ef6ac1377bd414c4
+43fca52d28a422c8be48fd489cbd4f2d6152bab6 refs/code0/master
+e99649895f714c9dc9b3538e2cb0f58954f0ecfa refs/tags/v5.1.0
+HEAD commit count   12
+All refs count      150
