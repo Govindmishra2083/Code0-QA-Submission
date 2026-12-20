@@ -3,6 +3,30 @@ express 5.1.0 router ^2.2.0
 Core files: lib/application.js, lib/express.js, lib/request.js, lib/response.js, lib/utils.js, lib/view.js
 Test folder: tree
 index.js:11  module.exports = require('./lib/express');
+Root index.js line count: 11
+package.json:56  "router": "^2.2.0",
+package.json:88  "index.js",
+package.json:93  "test": "mocha --require test/support/env --reporter spec --check-leaks test/ test/acceptance/",
+lib/application.js:177  this.router.handle(req, res, done);
+lib/application.js:217  var router = this.router;
+lib/application.js:256  app.route = function route(path) {
+lib/application.js:257  return this.router.route(path);
+lib/application.js:331  this.router.param(name, fn);
+lib/response.js:237  res.json = function json(obj) {
+lib/response.js:238  // settings
+lib/response.js:239  var app = this.app;
+lib/response.js:240  var escape = app.get('json escape')
+lib/response.js:241  var replacer = app.get('json replacer');
+lib/response.js:242  var spaces = app.get('json spaces');
+lib/response.js:243  var body = stringify(obj, replacer, spaces, escape)
+lib/response.js:244
+lib/response.js:245  // content-type
+lib/response.js:246  if (!this.get('Content-Type')) {
+lib/response.js:247  this.set('Content-Type', 'application/json');
+lib/response.js:248  }
+lib/response.js:249
+lib/response.js:250  return this.send(body);
+lib/response.js:251  };
 lib/express.js:24  * Expose `createApplication()`.
 lib/express.js:27  exports = module.exports = createApplication;
 lib/express.js:36  function createApplication() {

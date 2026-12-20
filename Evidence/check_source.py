@@ -34,6 +34,12 @@ print(manifest["name"], manifest["version"], "router", manifest["dependencies"][
 print("Core files:", ", ".join(git("ls-tree", "-r", "--name-only", LOCAL, "lib").splitlines()))
 print("Test folder:", git("cat-file", "-t", LOCAL + ":test"))
 matches(LOCAL, "index.js", "module.exports")
+print("Root index.js line count:", len(read(LOCAL, "index.js").splitlines()))
+matches(LOCAL, "package.json", r'"router":|"test":|"index.js"')
+matches(LOCAL, "lib/application.js", r"this\.router[;.]|app\.route =")
+for i, line in enumerate(read(LOCAL, "lib/response.js").splitlines(), 1):
+    if 237 <= i <= 251:
+        print(f"lib/response.js:{i}  {line.strip()}".rstrip())
 matches(LOCAL, "lib/express.js", r"createApplication|app\.init|app\.handle")
 matches(LOCAL, "lib/application.js", r"new Router|app\.handle =|this\.router\.handle|app\.use =|app\.listen =")
 matches(LOCAL, "lib/response.js", r"res\.json =|return this\.send\(body\)")
